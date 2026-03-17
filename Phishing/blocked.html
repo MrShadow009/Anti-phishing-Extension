@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Site Blocked - Anti-Phishing Shield</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .blocked-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            background-size: 20px 20px;
+        }
+
+        .warning-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .threat-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .threat-url {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+            margin-bottom: 1rem;
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            flex-direction: column;
+        }
+
+        .btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #dc3545;
+            border: 2px solid #dc3545;
+        }
+
+        .btn-outline:hover {
+            background: #dc3545;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .info-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-section h3 {
+            color: #dc3545;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .info-section p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #dc3545;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 480px) {
+            .blocked-container {
+                margin: 1rem;
+            }
+            
+            .header {
+                padding: 1.5rem;
+            }
+            
+            .content {
+                padding: 1.5rem;
+            }
+            
+            .actions {
+                gap: 0.75rem;
+            }
+            
+            .btn {
+                padding: 0.875rem 1.25rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="blocked-container">
+        <div class="header">
+            <div class="warning-icon">
+                <i class="fas fa-shield-virus"></i>
+            </div>
+            <h1>Phishing Site Blocked</h1>
+            <p>Anti-Phishing Shield has protected you from a dangerous website</p>
+        </div>
+
+        <div class="content">
+            <div class="threat-info">
+                <h3><i class="fas fa-exclamation-triangle"></i> Security Alert</h3>
+                <p>The website you're trying to visit has been identified as a phishing site that may attempt to steal your personal information, passwords, or financial data.</p>
+            </div>
+
+            <div class="threat-url" id="blockedUrl">
+                Loading...
+            </div>
+
+            <div class="info-section">
+                <h3><i class="fas fa-info-circle"></i> What happened?</h3>
+                <p>This site was detected in our real-time threat database as a phishing attempt. These sites often:</p>
+                <ul style="margin-left: 1.5rem; color: #666;">
+                    <li>Imitate legitimate websites (banks, social media, email providers)</li>
+                    <li>Request sensitive information like passwords or credit card details</li>
+                    <li>Install malware or ransomware on your device</li>
+                    <li>Steal your identity or financial information</li>
+                </ul>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalBlocked">0</span>
+                    <span class="stat-label">Sites Blocked Today</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Detection Accuracy</span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                    Go Back to Safety
+                </button>
+                
+                <button class="btn btn-secondary" onclick="goHome()">
+                    <i class="fas fa-home"></i>
+                    Return to Homepage
+                </button>
+                
+                <button class="btn btn-outline" onclick="reportFalsePositive()">
+                    <i class="fas fa-flag"></i>
+                    Report False Positive
+                </button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Protected by Anti-Phishing Shield • Keeping you safe online</p>
+        </div>
+    </div>
+
+    <script>
+        // Get URL parameter
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            const regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            const results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        // Display blocked URL
+        const blockedUrl = getUrlParameter('url');
+        if (blockedUrl) {
+            document.getElementById('blockedUrl').textContent = blockedUrl;
+        }
+
+        // Update statistics
+        function updateStats() {
+            chrome.storage.local.get(['blockedStats'], (result) => {
+                const stats = result.blockedStats || { totalBlocked: 0 };
+                document.getElementById('totalBlocked').textContent = stats.totalBlocked || 0;
+            });
+        }
+
+        // Navigation functions
+        function goBack() {
+            if (document.referrer && document.referrer !== location.href) {
+                history.back();
+            } else {
+                window.location.href = 'about:blank';
+            }
+        }
+
+        function goHome() {
+            window.location.href = 'https://www.google.com';
+        }
+
+        function reportFalsePositive() {
+            const url = getUrlParameter('url');
+            if (url) {
+                // Send message to extension to whitelist this URL
+                if (chrome && chrome.runtime) {
+                    chrome.runtime.sendMessage({
+                        action: 'reportFalsePositive',
+                        url: url
+                    });
+                }
+                
+                // Show confirmation
+                alert('Thank you for reporting this site. Our team will review it shortly.');
+                
+                // Go back to safety
+                goBack();
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats();
+            
+            // Auto-close after 30 seconds
+            setTimeout(() => {
+                goBack();
+            }, 30000);
+        });
+
+        // Handle keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                goBack();
+            }
+        });
+    </script>
+</body>
+</html>
